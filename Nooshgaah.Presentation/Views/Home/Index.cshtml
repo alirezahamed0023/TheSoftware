@@ -1,0 +1,65 @@
+﻿@using Nooshgaah.BL.ViewModels
+@model List<ProductViewModel>
+@{
+    ViewData["Title"] = "خانه";
+}
+
+<div class="app home-4">
+    <div class="inner-headerbar fixed-top bg-primary st1">
+        <span class="btn-sidebar primary">
+            ☰
+        </span>
+    </div>
+
+    <div class="tf-container pt-90 pb-70">
+
+        <form method="get" class="search-box">
+            <span class="icon icon-search"></span>
+            <input type="text"
+                   name="search"
+                   value="@Context.Request.Query["search"]"
+                   placeholder="قهوه خود را جستجو کنید..." />
+        </form>
+        <div style="margin-bottom: 24px;">
+        </div>
+        <div class="section">
+            <div class="tab-content">
+                <ul class="tab-pane fade show active">
+                    @foreach (var product in Model)
+                    {
+                        <li class="tf-box-row mb-12">
+                            <a asp-page="/Product/Details"
+                               asp-route-id="@product.Id"
+                               class="img-box">
+                                <img src="@product.ImageUrl" alt="@product.Title">
+                            </a>
+
+                            <div class="content-box">
+                                <h5>
+                                    <a asp-page="/Product/Details"
+                                       asp-route-id="@product.Id">
+                                        @product.Title
+                                    </a>
+                                </h5>
+
+                                <div class="box-price">
+                                    <ul class="price">
+                                        <li class="accent">
+                                            @product.Price.ToString("N2") تومان
+                                        </li>
+                                    </ul>
+
+                                    <a asp-controller="Cart"
+                                       asp-action="Add"
+                                       asp-route-id="@product.Id"
+                                       class="btn-add">+</a>
+                                </div>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>

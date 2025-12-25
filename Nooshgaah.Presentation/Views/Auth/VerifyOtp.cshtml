@@ -1,0 +1,88 @@
+﻿@using Nooshgaah.BL.ViewModels
+@model VerifyOtpViewModel
+@{
+    ViewData["Title"] = "تأیید کد";
+    Layout = "_Layout";
+}
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="~/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/styles.css" />
+</head>
+
+<body>
+
+    <div class="account-area" style="background-image: url('/images/background/bg-1.png')">
+        <div class="tf-container">
+
+            <div class="tf-title pt-16">
+                <h1>کد تأیید</h1>
+                <p>کد ۵ رقمی ارسال شده را وارد کنید</p>
+            </div>
+
+            <div class="acount-box">
+                <form asp-action="VerifyOtp"
+                      asp-controller="Auth"
+                      method="post"
+                      class="tf-form text-center">
+
+                    <input type="hidden" asp-for="PhoneNumber" />
+                    <input type="hidden" asp-for="Name" />
+
+                    <input type="hidden" asp-for="Code" id="OtpCode" />
+
+                    <div class="d-flex justify-content-center gap-2 mb-20 otp-inputs" style="direction:ltr">
+                        <input type="text" maxlength="1" class="otp-input text-center" dir="ltr" inputmode="numeric" />
+                        <input type="text" maxlength="1" class="otp-input text-center" dir="ltr" inputmode="numeric" />
+                        <input type="text" maxlength="1" class="otp-input text-center" dir="ltr" inputmode="numeric" />
+                        <input type="text" maxlength="1" class="otp-input text-center" dir="ltr" inputmode="numeric" />
+                        <input type="text" maxlength="1" class="otp-input text-center" dir="ltr" inputmode="numeric" />
+                    </div>
+
+                    <button type="submit">
+                        تأیید کد
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="~/js/jquery.min.js"></script>
+
+    <script>
+        const inputs = document.querySelectorAll('.otp-input');
+        const hiddenInput = document.getElementById('OtpCode');
+
+        function updateOtp() {
+            let code = '';
+            inputs.forEach(i => code += i.value);
+            hiddenInput.value = code;
+            console.log("OTP:", code);
+        }
+
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', () => {
+                if (input.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+                updateOtp();
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !input.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+    </script>
+
+
+</body>
+</html>

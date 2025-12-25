@@ -1,0 +1,94 @@
+﻿@using Nooshgaah.BL.ViewModels
+@model LoginViewModel
+@{
+    ViewData["Title"] = "ورود";
+    Layout = "_Layout";
+}
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="~/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="~/css/bootstrap-select.min.css" />
+    <link rel="stylesheet" href="~/css/boostrap.min.css" />
+    <link rel="stylesheet" href="~/css/styles.css" />
+
+    <link rel="stylesheet" href="~/fonts/font-icons.css" />
+    <link rel="shortcut icon" href="~/images/logo/48.png" />
+</head>
+
+<body>
+
+    <!-- preload -->
+    <div class="preload preload-container">
+        <div class="preload-logo">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <div class="account-area" style="background-image: url('/images/background/bg-1.png')">
+        <div class="tf-container">
+            <div class="logo-app pt-20">
+                <img src="/images/logo/logo-1.png" alt="لوگو">
+            </div>
+
+            <div class="tf-title pt-16">
+                <h1>خوش آمدید</h1>
+                <p>سلام، لطفاً وارد شوید تا ادامه دهید</p>
+            </div>
+
+            <div class="acount-box">
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="signin">
+
+                        <!-- ✅ Razor Form -->
+                        <form asp-action="Login"
+                              asp-controller="Auth"
+                              method="post"
+                              class="tf-form">
+
+                            <div class="group-input mb-15">
+                                <i class="icon icon-user"></i>
+                                <input asp-for="FullName"
+                                       type="text"
+                                       name="FullName"
+                                       class="form-control"
+                                       placeholder="نام و نام خانوادگی"
+                                       required />
+                            </div>
+
+                            <div class="group-input mb-15">
+                                <i class="icon icon-phone"></i>
+
+                                <input asp-for="PhoneNumber"
+                                       type="tel"
+                                       name="PhoneNumber"
+                                       class="form-control"
+                                       placeholder="شماره تلفن خود را وارد کنید"
+                                       required
+                                       maxlength="11" />
+                            </div>
+
+                            <button type="submit">
+                                دریافت کد
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/bootstrap-select.min.js"></script>
+    <script src="~/js/main.js"></script>
+
+</body>
+</html>

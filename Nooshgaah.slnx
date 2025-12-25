@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Nooshgaah.BL/Nooshgaah.BL.csproj" />
+  <Project Path="Nooshgaah.DAL/Nooshgaah.DAL.csproj" />
+  <Project Path="Nooshgaah.Domain/Nooshgaah.Domain.csproj" />
+  <Project Path="Nooshgaah.Presentation/Nooshgaah.Presentation.csproj" />
+</Solution>

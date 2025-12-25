@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Nooshgaah</title>
+
+    <link rel="stylesheet" href="~/css/boostrap.min.css" />
+    <link rel="stylesheet" href="~/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="~/css/styles.css" />
+    <link rel="stylesheet" href="~/fonts/font-icons.css" />
+
+    <link rel="shortcut icon" href="~/images/logo/48.png" />
+</head>
+<body class="appHome4">
+
+    <div class="preload preload-container">
+        <div class="preload-logo">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    @RenderBody()
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/swiper-bundle.min.js"></script>
+    <script src="~/js/carousel.js"></script>
+    <script src="~/js/sidebar.js"></script>
+    <script src="~/js/main.js"></script>
+
+    @RenderSection("Scripts", false)
+</body>
+</html>

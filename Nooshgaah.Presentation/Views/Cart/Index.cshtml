@@ -1,0 +1,158 @@
+﻿@using Nooshgaah.BL.ViewModels
+@model CartViewModel
+
+@{
+    ViewData["Title"] = "سبد خرید";
+    Layout = "_Layout";
+}
+
+<style>
+    /* ✅ جلوگیری از دوبار کلیک (icon + span) */
+    .icon-plus,
+    .icon-minus {
+        pointer-events: none;
+    }
+</style>
+
+<div class="header">
+    <div class="title-header-bar fixed-top bg-white">
+        <a asp-controller="Home" asp-action="Index" class="back-btn">
+            <i class="icon-right"></i>
+        </a>
+        <h1>سبد خرید</h1>
+        <span class="btn-sidebar">
+            <i class="icon-menu"></i>
+        </span>
+    </div>
+</div>
+
+<div class="app pt-80 pb-70">
+    <div class="tf-container">
+
+        @if (!Model.Items.Any())
+        {
+            <div class="text-center mt-50">
+                <p>سبد خرید شما خالی است</p>
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="tf-btn primary mt-20">
+                    بازگشت به فروشگاه
+                </a>
+            </div>
+        }
+        else
+        {
+            <ul>
+                @foreach (var item in Model.Items)
+                {
+                    <li class="tf-box-row style-2 qty mb-12 cart-item"
+                        data-price="@item.Price">
+
+                        <a asp-controller="Product"
+                           asp-action="Details"
+                           asp-route-id="@item.ProductId"
+                           class="img-box">
+                            <img src="@item.ImageUrl" alt="@item.Title">
+                        </a>
+
+                        <div class="content-box">
+                            <h5>@item.Title</h5>
+
+                            <div class="total-qty">
+                                <span class="price">
+                                    @item.Price.ToString("N0") تومان
+                                </span>
+
+                                <div class="sec-qty">
+                                    <span class="btn-quantity minus-btn">
+                                        <i class="icon-minus"></i>
+                                    </span>
+
+                                    <input type="number"
+                                           class="qty-input"
+                                           value="@item.Quantity"
+                                           min="1"
+                                           data-cart-id="@item.Id" />
+
+                                    <span class="btn-quantity active plus-btn">
+                                        <i class="icon-plus"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                }
+            </ul>
+
+            <div class="mt-30">
+                <p class="list-order-total">
+                    کل:
+                    <span id="cartTotal">
+                        @Model.Total.ToString("N0") تومان
+                    </span>
+                </p>
+
+                <a asp-controller="Payment"
+                   asp-action="Index"
+                   class="tf-btn large primary">
+                    تسویه حساب
+                </a>
+            </div>
+        }
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+
+            function formatPrice(val) {
+                return val.toLocaleString('fa-IR') + ' تومان';
+            }
+
+            function calcTotal() {
+                let total = 0;
+                document.querySelectorAll('.cart-item').forEach(item => {
+                    const price = parseInt(item.dataset.price);
+                    const qty = parseInt(item.querySelector('.qty-input').value);
+                    total += price * qty;
+                });
+                document.getElementById('cartTotal').innerText = formatPrice(total);
+            }
+
+            document.addEventListener('click', function (e) {
+
+                const plusBtn = e.target.closest('.plus-btn');
+                if (plusBtn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation(); // ✅🔥 قتل عام handlerهای دیگه
+
+                    const input = plusBtn.closest('.sec-qty')
+                                         .querySelector('.qty-input');
+                    input.value = parseInt(input.value) + 1;
+                    calcTotal();
+                    return false;
+                }
+
+                const minusBtn = e.target.closest('.minus-btn');
+                if (minusBtn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation(); // ✅🔥 این مهمه
+
+                    const input = minusBtn.closest('.sec-qty')
+                                          .querySelector('.qty-input');
+                    if (input.value > 1) {
+                        input.value = parseInt(input.value) - 1;
+                        calcTotal();
+                    }
+                    return false;
+                }
+
+            }, true); // ✅ capture mode
+        })();
+    </script>
+}
+

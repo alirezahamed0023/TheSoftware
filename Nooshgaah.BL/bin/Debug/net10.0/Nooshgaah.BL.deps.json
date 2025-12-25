@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Nooshgaah.BL/1.0.0": {
+        "dependencies": {
+          "Nooshgaah.Domain": "1.0.0"
+        },
+        "runtime": {
+          "Nooshgaah.BL.dll": {}
+        }
+      },
+      "Nooshgaah.Domain/1.0.0": {
+        "runtime": {
+          "Nooshgaah.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Nooshgaah.BL/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Nooshgaah.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build outputs
+bin/
+obj/
+
+# ASP.NET secrets
+appsettings.Development.json
+appsettings.Production.json
